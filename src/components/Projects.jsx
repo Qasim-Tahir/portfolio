@@ -2,23 +2,27 @@ import portfolio from "../../content/portfolio.json";
 import { motion } from "framer-motion";
 import {
   Microscope,
-  FileText,
-  Zap,
-  BookOpen,
   MessageSquare,
   Github,
   ExternalLink,
+  Youtube,
   ArrowRight,
 } from "lucide-react";
 
-const VISUALS = [
-  { icon: <Microscope size={20} />, gradient: "linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 197, 253, 0.05) 100%)" },
-  { icon: <FileText size={20} />, gradient: "linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(216, 180, 254, 0.05) 100%)" },
-  { icon: <Zap size={20} />, gradient: "linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(134, 239, 172, 0.05) 100%)" },
-  { icon: <BookOpen size={20} />, gradient: "linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(253, 224, 71, 0.05) 100%)" },
-  { icon: <MessageSquare size={20} />, gradient: "linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(251, 182, 206, 0.05) 100%)" },
-];
-const PROJECTS = portfolio.projects.map((project, index) => ({ ...project, ...VISUALS[index] }));
+const VISUALS_BY_SOURCE = {
+  cognisynth: {
+    icon: <Microscope size={20} />,
+    gradient: "linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 197, 253, 0.05) 100%)",
+  },
+  "portfolio-rag": {
+    icon: <MessageSquare size={20} />,
+    gradient: "linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(251, 182, 206, 0.05) 100%)",
+  },
+};
+const PROJECTS = portfolio.projects.map((project) => ({
+  ...project,
+  ...(VISUALS_BY_SOURCE[project.source] || VISUALS_BY_SOURCE.cognisynth),
+}));
 
 export default function Projects({ onOpenChat }) {
   return (
@@ -155,12 +159,25 @@ export default function Projects({ onOpenChat }) {
                   display: "flex",
                   alignItems: "center",
                   gap: "0.75rem",
-                  marginBottom: "1rem",
+                  marginBottom: project.subtitle ? "0.35rem" : "1rem",
                 }}
               >
                 <div style={{ color: "var(--accent)" }}>{project.icon}</div>
                 <h3 style={{ fontSize: "1.4rem" }}>{project.title}</h3>
               </div>
+              {project.subtitle && (
+                <p
+                  className="dim"
+                  style={{
+                    fontSize: "0.85rem",
+                    fontWeight: 500,
+                    marginBottom: "1rem",
+                  }}
+                >
+                  {project.subtitle}
+                  {project.dates ? ` · ${project.dates}` : ""}
+                </p>
+              )}
 
               <p
                 className="dim"
@@ -206,6 +223,13 @@ export default function Projects({ onOpenChat }) {
                     aria-label="Open AI Portfolio Engine demo chat">
                     <ExternalLink size={16} /> Live Demo
                   </button>
+                ) : project.demo ? (
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer"
+                    aria-label={`View ${project.title} outputs`}
+                    className="project-demo-link">
+                    {project.demo.includes("youtube.com") ? <Youtube size={16} /> : <ExternalLink size={16} />}{" "}
+                    {project.demo_label || "Live Demo"}
+                  </a>
                 ) : (
                   <span className="project-unavailable" aria-label={`${project.title} demo unavailable`}>
                     <ExternalLink size={16} /> Demo unavailable

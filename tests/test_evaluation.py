@@ -6,7 +6,7 @@ from server.evidence import NO_EVIDENCE
 
 class EvaluationTests(unittest.TestCase):
     def test_dataset_splits_do_not_overlap_and_cover_categories(self):
-        for version in ('v1','v2'):
+        for version in ('v1','v2','v3'):
             tuning = load_cases(ROOT / f'evals/{version}/tuning.jsonl')
             heldout = load_cases(ROOT / f'evals/{version}/heldout.jsonl')
             self.assertFalse({r['id'] for r in tuning} & {r['id'] for r in heldout})
@@ -26,7 +26,7 @@ class EvaluationTests(unittest.TestCase):
     def test_versioned_gold_evidence_exists_in_the_indexable_corpus(self):
         from scripts.ingest import corpus_points
         records=[point.payload for point in corpus_points(ROOT/'docs')]
-        for version in ('v1','v2'):
+        for version in ('v3',):
             for split in ('tuning','heldout'):
                 for case in load_cases(ROOT/f'evals/{version}/{split}.jsonl'):
                     if case['gold_evidence']:

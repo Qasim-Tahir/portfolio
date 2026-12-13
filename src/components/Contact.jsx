@@ -49,9 +49,10 @@ export default function Contact() {
             lineHeight: 1.6,
           }}
         >
-          Currently open for AI Software Engineering and Data & AI Intern roles.
-          Whether you have a question about my RAG pipelines or want to build
-          something impactful together, my inbox is open.
+          Open to AI Engineering roles, production LLM projects, and technical
+          collaborations. Whether you have a question about my voice agents,
+          GraphRAG pipelines, or want to build something impactful together, my
+          inbox is open.
         </p>
       </motion.div>
 

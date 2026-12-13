@@ -51,23 +51,23 @@ export default function About() {
                   lineHeight: 1.4,
                 }}
               >
-                I am {portfolio.profile.name}, a {portfolio.profile.role} at {portfolio.profile.employer},
-                building production <span className="accent">RAG</span> and{" "}
-                <span className="accent">LLM</span> systems while finishing my
-                Data Science degree at FAST-NUCES.
+                I am {portfolio.profile.name}, an {portfolio.profile.role} at {portfolio.profile.employer},
+                building production <span className="accent">LLM</span> systems,{" "}
+                <span className="accent">voice agents</span>, and{" "}
+                <span className="accent">GraphRAG</span> pipelines while
+                finishing my Data Science degree at FAST-NUCES.
               </p>
               <p
                 className="dim"
                 style={{ fontSize: "1.1rem", marginBottom: "2.5rem" }}
               >
-                My work spans directing AI-assisted development on an
-                internal AI-powered ERP, diagnosing production reliability
-                and data-integrity bugs, and hardening AI systems for
-                security &mdash; alongside building GraphRAG pipelines that
-                understand research papers and multi-modal systems for
-                religious scripture retrieval. I focus on systems that don't
-                just process data, but understand it, and hold up in
-                production.
+                My work spans directing an AI-native ERP end to end with Claude
+                Code, taking a real-time Urdu/English voice screening agent from
+                pilot to production, shipping an LLM-assisted hiring pipeline
+                and company Second Brain with human-in-the-loop approvals, and
+                building evaluation-driven GraphRAG systems. I focus on
+                retrieval architecture, measurable reliability, and secure,
+                cost-controlled deployment.
               </p>
             </div>
 

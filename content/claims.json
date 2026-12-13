@@ -1,69 +1,30 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-10-12",
-  "scope": "Missing artifacts do not prove a claim false. Verified means the named artifact supports the precise scoped claim.",
+  "reviewed_at": "2026-12-13",
+  "scope": "Tracks provenance of published claims. Repository code is verified in-repo; employer work and external project evaluations are owner-reported.",
   "claims": [
     {
       "id": "q1",
       "category": "quantitative",
       "original": "82.46% composite, outperforming or matching GPT/Gemini",
-      "status": "needs_evidence",
-      "reason": "Narrative only. Evaluation date, input set, sample size, scripts, raw results and exact comparator model versions are missing. Conflicting labels are archived without guessing versions.",
-      "public_action": "Removed numerical comparison from current public and indexed summaries.",
+      "status": "superseded",
+      "reason": "Retired in favor of the owner's 2026 CogniSynth evaluation with explicit sample sizes, statistical significance (87.9% to 95.4% recall on 173 facts across 4 papers, p = 0.0002), and named comparator models (Sonnet 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite) on 3 papers.",
+      "public_action": "Legacy 82.46% claim stays archived in reference/legacy-content/; 2026 evaluation results are published as owner_reported.",
       "evidence": [
-        "reference/legacy-content/cognisynth-technical.md"
+        "reference/legacy-content/cognisynth-technical.md",
+        "content/portfolio.json"
       ]
-    },
-    {
-      "id": "q2",
-      "category": "quantitative",
-      "original": "100% layout fidelity and 60% less note-taking time",
-      "status": "needs_evidence",
-      "reason": "No OCR gold set, pilot sample size, participant/task protocol or raw measurements provided.",
-      "public_action": "Removed numerical promises from indexed summaries.",
-      "evidence": []
-    },
-    {
-      "id": "q3",
-      "category": "quantitative",
-      "original": "Invoice processing under 30 seconds and 95%+ accuracy",
-      "status": "needs_evidence",
-      "reason": "No public code, test invoices, accuracy definition, sample size or timing artifact provided.",
-      "public_action": "Removed numbers from indexed summary.",
-      "evidence": []
     },
     {
       "id": "q4",
       "category": "quantitative",
-      "original": "115+ TST tickets and approximately 95% omitted KPI records",
-      "status": "needs_evidence",
-      "reason": "Employer work is owner-reported. No approved employer logs or source artifacts provided; retain ownership wording without numerical claims.",
-      "public_action": "Removed numbers from public copy; included scoped responsibilities in chatbot corpus.",
+      "original": "TST production metrics: 300+ ERP fixes/features, 6.1 min avg calls at ~$0.60, 105 candidates emailed (35% replied, 25% yes) & 591 applications routed, 3,200+ Second Brain inbox items",
+      "status": "owner_reported",
+      "reason": "Reported by the portfolio owner from production work at The Services Tree (July 2026 – Present). Private employer logs are not published in this repository.",
+      "public_action": "Published in portfolio UI and indexed docs with owner_reported classification.",
       "evidence": [
-        "reference/legacy-content/about.md",
-        "git:f6ef7a3:src/components/Experience.jsx"
-      ]
-    },
-    {
-      "id": "v1",
-      "category": "testing_security",
-      "original": "Entity checking ensures 100% factual accuracy",
-      "status": "unverified",
-      "reason": "Entity membership alone cannot establish relationship, quantity or statement correctness. This is a logical overstatement of the described check.",
-      "public_action": "Describe entity checking and its limits precisely.",
-      "evidence": [
-        "reference/legacy-content/ocr-summarizer-technical.md"
-      ]
-    },
-    {
-      "id": "t1",
-      "category": "technology",
-      "original": "LuminaNotes uses Llama 4 Scout",
-      "status": "verified",
-      "reason": "The public Book_processor.py configures this model identifier. Provider availability and all project functionality were not tested.",
-      "public_action": "Use Llama 4 Scout consistently in current summaries.",
-      "evidence": [
-        "https://github.com/Qasim-Tahir/Lecture-Notes-Summarizer-OCR/blob/d6098da871beec35870ae14efeffaf6ddfdb6ed8/Book_processor.py"
+        "content/portfolio.json",
+        "docs/about.md"
       ]
     },
     {
@@ -71,8 +32,8 @@
       "category": "scale_production",
       "original": "Sub-second answers and cold starts under two seconds",
       "status": "needs_evidence",
-      "reason": "The original absolute latency promises have no reproducible deployment measurement. Local Python pipeline timings now exist with sample sizes and explicit cache/cold-state limitations; these do not establish Vercel cold/warm performance.",
-      "public_action": "Remove absolute promises; record measured values only in evaluation reports.",
+      "reason": "The original absolute latency promises have no reproducible deployment measurement. Local Python pipeline timings exist with sample sizes and cache/cold-state limitations.",
+      "public_action": "Keep repository-verified timeouts/budgets in portfolio-rag docs rather than absolute latency promises.",
       "evidence": [
         "evals/checks/heldout-v1-reviewed-2026-10-12.json"
       ]
@@ -80,10 +41,10 @@
     {
       "id": "s2",
       "category": "testing_security",
-      "original": "Production-grade four-layer security prevents jailbreaks and billing exhaustion",
-      "status": "unverified",
-      "reason": "Specific filters, strict verdict parsing, atomic quotas and quote validation are implemented and regression-tested. They do not establish universal safety or cost bounds outside configured quotas.",
-      "public_action": "Name mechanisms and limitations instead of making a blanket guarantee.",
+      "original": "4-layer LLM security pipeline (regex + unicode/homoglyph normalization, GPT-OSS-Safeguard-20b, persona-hardened prompts, output sanitization) and atomic shared Redis quotas",
+      "status": "verified",
+      "reason": "Specific filters, strict verdict parsing, atomic Redis quotas, and verbatim quote validation are implemented and regression-tested in this repository. They reduce targeted risks without guaranteeing universal jailbreak immunity.",
+      "public_action": "Describe the 4 implemented security layers and their tested scope accurately.",
       "evidence": [
         "api/chat.py",
         "server/rate_limit.py",
@@ -95,13 +56,13 @@
     {
       "id": "o1",
       "category": "ownership",
-      "original": "Junior AI Engineer at TST and listed responsibilities",
-      "status": "needs_evidence",
-      "reason": "The owner previously published the role and responsibilities. No private employer artifacts requested or retrieved. Individual contributions retain their original built/contributed/fixed distinctions.",
-      "public_action": "Keep role and responsibilities, classify indexed descriptions as owner-reported.",
+      "original": "AI Engineer at The Services Tree (July 2026 – Present) and listed responsibilities",
+      "status": "owner_reported",
+      "reason": "Updated from Junior AI Engineer to AI Engineer per owner's current resume. Private employer artifacts are not published in this repo.",
+      "public_action": "Publish current role, tenure, and responsibilities as owner_reported.",
       "evidence": [
-        "git:f6ef7a3:src/components/Experience.jsx",
-        "git:f6ef7a3:src/components/About.jsx"
+        "content/portfolio.json",
+        "docs/about.md"
       ]
     }
   ]

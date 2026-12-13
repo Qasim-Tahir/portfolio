@@ -143,7 +143,7 @@ export default function Hero() {
           }}
         >
           <div style={{ display: "block" }}>
-            <WordReveal text="AI/ML Engineer" />
+            <WordReveal text="AI Engineer" />
           </div>
           <div
             style={{
@@ -185,8 +185,8 @@ export default function Hero() {
             fontWeight: "400",
           }}
         >
-          Specializing in Multi-modal RAG pipelines, Knowledge Graphs, and
-          High-Performance AI Automations.
+          Building production LLM systems: real-time voice agents, RAG &amp;
+          GraphRAG pipelines, and human-reviewed AI automations.
         </motion.p>
 
         <motion.div

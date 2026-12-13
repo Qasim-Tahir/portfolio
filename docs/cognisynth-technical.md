@@ -1,14 +1,17 @@
-# CogniSynth: implementation notes
+# CogniSynth (Automated Research Paper Summarizer & Presentation Generation): implementation notes
 
 ## Scope
-This is a scoped description from the public portfolio and supplied narrative. External performance measurements have not been supplied.
+Owner-reported implementation and evaluation details for CogniSynth (Jan 2026 – Present), a 4-stage GraphRAG pipeline for machine learning research papers.
 
 ## Architecture
-The owner describes PDF parsing with Docling, entity extraction with GLiNER and a Groq vision model, and canonical entity deduplication.
+CogniSynth parses ML research papers with Docling and a vision LLM into a 4-stage GraphRAG pipeline backed by a Neo4j knowledge graph. From an ingested paper it produces an 11-field structured summary, a Q&A chat interface, a slide deck, and a narrated explainer video. Generated explainer video outputs are published on YouTube at https://www.youtube.com/@Paper_Bites.
 
-The described retrieval pipeline combines graph and text evidence, with BGE-M3 embeddings and BGE-Reranker-V2-M3.
+## Retrieval and grounding
+Retrieval combines dense search, BM25, and graph expansion with BGE cross-encoder reranking, plus HyDE query expansion in chat.
 
-The described answer checks compare extracted claims against retrieved text. They do not guarantee factual correctness.
+Every summary sentence and chat answer links to the source passage it came from. Numbers that fail verification against the paper's tables are flagged and kept out of the narration.
 
-## Historical evaluation scope
-The supplied historical benchmark narrative has no evaluation date, sample size, exact provider model IDs or reproducible run artifacts in this repository. Conflicting GPT and Gemini labels were not relabeled as newer models. The old narrative is retained outside the indexed corpus for evidence review. No historical comparative ranking is established here.
+## Evaluation and benchmarks
+- Retrieval recall: improved from 87.9% to 95.4% across 173 reference facts on 4 papers (13 facts gained, 0 lost, p = 0.0002).
+- Summary benchmark (3 papers) against Sonnet 5.5, GPT-6 Luna, and Gemini 3.5 Flash-Lite: a Claude judge found 95% to 99% of the pipeline's summary sentences supported by the paper, compared to 87% to 89% for Gemini 3.5 Flash-Lite. Given the pipeline's retrieved evidence, Sonnet 5.5 covered 16% more reference facts.
+- Historical note: an earlier unverified 82.46% benchmark narrative is retired and archived outside the indexed corpus in reference/legacy-content/.

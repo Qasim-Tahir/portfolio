@@ -211,7 +211,7 @@ async def remote_manifest():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live',action='store_true')
-    parser.add_argument('--dataset-version',choices=['v1','v2'],default='v1')
+    parser.add_argument('--dataset-version',choices=['v1','v2','v3'],default='v3')
     parser.add_argument('--split',choices=['tuning','heldout'],default='heldout')
     parser.add_argument('--limit',type=int,default=20)
     parser.add_argument('--delay',type=float,default=3,help='Seconds between sequential live cases')

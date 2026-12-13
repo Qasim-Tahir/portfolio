@@ -20,7 +20,7 @@ def strict_json(text):
 
 
 PROJECT_ALIASES = {
-    'CogniSynth': ('cognisynth', 'cogni synth'),
+    'CogniSynth': ('cognisynth', 'cogni synth', 'automated research paper summarizer', 'research paper summarizer', 'paper summarizer'),
     'LuminaNotes': ('luminanotes', 'lumina notes', 'ocr summarizer', 'ocr project', 'ocr-summarizer', 'lecture notes'),
     'Invoice Automation': ('invoice automation', 'invoice project', 'invoice workflow', 'invoice pipeline', 'invoice extraction'),
     'Islamic Source Finder': ('islamic source finder', 'islamicsourcefinder', 'islamic-source-finder'),
