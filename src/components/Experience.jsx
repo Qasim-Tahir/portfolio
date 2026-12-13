@@ -8,6 +8,7 @@ import {
   Rocket,
   ArrowRight,
   Mic,
+  UserCheck,
   BrainCircuit,
   BarChart3,
   Activity,
@@ -21,7 +22,14 @@ const WORKFLOW_STEPS = [
   { label: "Production Deploy", icon: <Rocket size={18} /> },
 ];
 
-const HIGHLIGHT_ICONS = [<FileCode2 size={20} />, <Mic size={20} />, <BrainCircuit size={20} />, <BarChart3 size={20} />, <Activity size={20} />];
+const HIGHLIGHT_ICONS = [
+  <FileCode2 size={20} />,
+  <Mic size={20} />,
+  <UserCheck size={20} />,
+  <BrainCircuit size={20} />,
+  <BarChart3 size={20} />,
+  <Activity size={20} />,
+];
 const HIGHLIGHTS = portfolio.profile.highlights.map((item, index) => ({ ...item, icon: HIGHLIGHT_ICONS[index] }));
 
 export default function Experience() {
@@ -44,8 +52,9 @@ export default function Experience() {
             maxWidth: "650px",
           }}
         >
-          As a {portfolio.profile.role} at {portfolio.profile.employer}, I sit between
-          stakeholders and the codebase, turning requirements into AI systems.
+          As an {portfolio.profile.role} at {portfolio.profile.employer} ({portfolio.profile.tenure}),
+          I translate stakeholder requirements into specs and ship production
+          AI systems end to end.
         </p>
       </motion.div>
 
@@ -120,14 +129,7 @@ export default function Experience() {
       </motion.div>
 
       {/* Highlight Cards */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-          gap: "2rem",
-          alignItems: "start",
-        }}
-      >
+      <div className="experience-grid">
         {HIGHLIGHTS.map((item, i) => (
           <motion.div
             key={item.title}
@@ -135,11 +137,12 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="card"
+            className="card experience-card"
             style={{
-              padding: "clamp(1.5rem, 5vw, 2rem)",
+              padding: "clamp(1.5rem, 4vw, 2rem)",
               justifyContent: "flex-start",
               gap: "1rem",
+              height: "100%",
             }}
           >
             <div
@@ -149,10 +152,10 @@ export default function Experience() {
                 gap: "0.75rem",
               }}
             >
-              <span style={{ color: "var(--accent)" }}>{item.icon}</span>
-              <h3 style={{ fontSize: "1.1rem" }}>{item.title}</h3>
+              <span style={{ color: "var(--accent)", flexShrink: 0, display: "flex" }}>{item.icon}</span>
+              <h3 style={{ fontSize: "1.15rem", lineHeight: 1.3 }}>{item.title}</h3>
             </div>
-            <p className="dim" style={{ fontSize: "0.9rem", lineHeight: 1.6 }}>
+            <p className="dim" style={{ fontSize: "0.95rem", lineHeight: 1.65 }}>
               {item.desc}
             </p>
           </motion.div>

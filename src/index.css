@@ -514,6 +514,8 @@ video {
 section, #main-content { scroll-margin-top: 90px; }
 main, .skill-group, .bubble, .msg { min-width: 0; }
 .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; align-items: stretch; }
+.experience-card { min-width: 0; }
 @media (max-width: 991px) { .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .skill-group-wide { grid-column: span 2; }
 .skill-card { padding: 2.5rem; }
@@ -533,7 +535,7 @@ main, .skill-group, .bubble, .msg { min-width: 0; }
 .typing span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes typing-dot { 50% { opacity: 0.3; transform: translateY(-3px); } }
 @media (max-width: 768px) {
-  .skills-grid { grid-template-columns: 1fr; }
+  .skills-grid, .experience-grid { grid-template-columns: 1fr; }
   .skill-group-wide { grid-column: auto; }
   .skill-card, .contact-card { padding: 1.5rem; }
 }
@@ -545,6 +547,7 @@ main, .skill-group, .bubble, .msg { min-width: 0; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .project-actions > * { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 500; }
 .project-code-link, .project-unavailable { color: var(--text-dim); }
+.project-demo-link { color: var(--accent); }
 .project-actions button { border: none; background: none; color: var(--accent); cursor: pointer; font-family: inherit; }
 .citation-list { width: 100%; }
 .citation { border: 1px solid var(--border); border-radius: 8px; margin-top: 0.5rem; padding: 0.5rem; overflow-wrap: anywhere; }

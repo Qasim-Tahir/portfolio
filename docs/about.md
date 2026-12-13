@@ -2,28 +2,33 @@
 # About Qasim Tahir
 
 ## Current role
-Qasim Tahir is a Junior AI Engineer at The Services Tree, building RAG and LLM systems while finishing his Data Science degree at FAST-NUCES.
+Qasim Tahir is an AI Engineer at The Services Tree (TST) building production LLM systems: real-time voice agents, RAG and GraphRAG pipelines, and LLM-powered automation with human review.
 
-Role: Junior AI Engineer at The Services Tree.
-These employer responsibilities are owner-reported in the existing public portfolio; private employer artifacts have not been supplied.
+Role: AI Engineer at The Services Tree (TST), July 2026 – Present.
+Employer work details are owner-reported; private employer artifacts are not published in this repository.
 
 ## Education
-BS Data Science at FAST-NUCES
-Finishing the degree, as stated in the existing public profile; completion date is not independently verified.
+BS Data Science, National University of Computer and Emerging Sciences (FAST-NUCES)
+Pursuing BS Data Science at FAST-NUCES (Sep 2021 – Present).
+Coursework: Data Structures and Algorithms, Database Systems, Natural Language Processing, Data Visualization and Analysis, Generative AI.
 
 ## Work at The Services Tree
-His work includes AI-assisted development of an internal ERP, AI interview screening, knowledge ingestion, and debugging data-integrity and model-fallback problems.
+Since July 2026 at The Services Tree (TST), he directs end-to-end development of an AI-native ERP across a portfolio of companies, shipped a production Urdu/English AI voice screening agent and an LLM-assisted hiring pipeline, co-developed the Second Brain knowledge module, and resolves data-integrity and AI reliability issues.
 
-### AI-Powered Internal ERP
-Translate stakeholder requirements into engineering specs and direct AI-assisted development with Claude Code, including architecture, implementation review, debugging, security checks, and deployment.
+### AI-Native ERP
+Translate stakeholder requirements into specs and acceptance criteria for an AI-native ERP serving a portfolio of companies, then direct implementation end to end with Claude Code, from architecture decisions through testing on live data to production release. Shipped 300+ fixes and features.
 Evidence classification: owner_reported.
 
-### Automated AI Screening Voice Agent
-Built an AI voice agent to conduct and screen candidate interviews automatically.
+### Real-Time AI Voice Screening Agent
+Took a real-time Urdu/English AI voice screening agent from pilot to production using Gemini Live native audio over LiveKit (WebRTC), FastAPI, and PostgreSQL. Completed calls average 6.1 minutes at about $0.60 of model cost.
+Evidence classification: owner_reported.
+
+### LLM-Assisted Hiring Pipeline
+Shipped an LLM-assisted hiring pipeline with CV-embedding candidate selection and a small-model reply classifier that routes replies under 0.7 confidence to a human queue. In 10 days it emailed 105 candidates (35% replied, 25% said yes) and routed 591 applications.
 Evidence classification: owner_reported.
 
 ### Company Second Brain
-Contributed to a company knowledge ingestion pipeline for email, calendar, meetings, and messaging, with an inbox for review and LLM-based triage.
+Co-developed a per-company knowledge module pulling email, calendar, Teams meetings, WhatsApp voice notes, RSS, blogs, and YouTube into one Knowledge Inbox (3,200+ items for one company). After rules and dedupe, a daily LLM triage sorts items, an engine suggests tasks, CRM activities, and timesheet lines, and approved items form a tagged knowledge base. The chat assistant can only propose; a person approves every write.
 Evidence classification: owner_reported.
 
 ### KPI Dashboard Data Integrity
@@ -35,4 +40,4 @@ Fixed model-fallback handling when API credits ran out and investigated inconsis
 Evidence classification: owner_reported.
 
 ## Areas of work
-Retrieval-Augmented Generation, Large Language Models, knowledge graphs, multi-modal document processing and AI workflow automation.
+Production LLM systems, real-time voice agents (Gemini Live, LiveKit/WebRTC), RAG and GraphRAG pipelines (Neo4j, Qdrant, BM25, HyDE, BGE reranking), LLM-powered automation with human review, evaluation-driven development, and secure, cost-controlled AI deployment.

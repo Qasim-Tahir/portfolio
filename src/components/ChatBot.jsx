@@ -5,13 +5,13 @@ import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import { ChatSession, MAX_INPUT_LENGTH } from "../lib/chatSession";
 
-const GREETING = { role: "assistant", content: "Hi! I'm a live RAG pipeline running on Qdrant + Groq, querying Qasim's actual project documentation. Ask me anything technical about his work." };
+const GREETING = { role: "assistant", content: "Hi! I'm a live RAG assistant powered by Qdrant + Groq over Qasim's portfolio docs. Ask me anything about his work at TST, projects, or tech stack." };
 
 const STARTERS = [
-  "How is the knowledge graph built in CogniSynth?",
-  "How did you handle hallucinations in the OCR project?",
-  "Explain the error handling in the Invoice Automation.",
-  "What vision models are used in the OCR summarizer?",
+  "How does CogniSynth's GraphRAG retrieval and verification work?",
+  "Tell me about the Urdu/English AI voice screening agent at TST.",
+  "How does Second Brain handle human-in-the-loop approvals?",
+  "How is this portfolio RAG chatbot secured and rate-limited?",
 ];
 
 export default function ChatBot({ openRequest = 0 }) {
@@ -193,11 +193,11 @@ export default function ChatBot({ openRequest = 0 }) {
                       margin: 0,
                     }}
                   >
-                    I'm a live{" "}
+                    Powered by a live{" "}
                     <span className="accent" style={{ fontWeight: 600 }}>
                       RAG pipeline
-                    </span>
-                    . Ask me how Qasim's architecture works.
+                    </span>{" "}
+                    with cited sources. Ask about Qasim's projects or experience.
                   </p>
                   <button
                     aria-label="Dismiss chat hint"
